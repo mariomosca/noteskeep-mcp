@@ -1,25 +1,43 @@
 {
   "name": "noteskeep-mcp",
-  "version": "1.0.0",
-  "description": "MCP server for NotesKeep - interact with your notes via Claude",
+  "version": "1.1.0",
+  "description": "MCP server for NotesKeep - interact with your notes via Claude Code",
   "main": "dist/index.js",
+  "type": "module",
   "bin": {
     "noteskeep-mcp": "./dist/index.js"
   },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
-    "dev": "tsx src/index.ts"
+    "dev": "tsx src/index.ts",
+    "prepublishOnly": "npm run build"
   },
   "keywords": [
     "mcp",
     "claude",
+    "claude-code",
     "notes",
     "noteskeep",
-    "model-context-protocol"
+    "model-context-protocol",
+    "ai",
+    "anthropic"
   ],
   "author": "Mario Mosca",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mariomosca/noteskeep-mcp"
+  },
+  "homepage": "https://noteskeep.vercel.app",
+  "bugs": {
+    "url": "https://github.com/mariomosca/noteskeep-mcp/issues"
+  },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",
     "zod": "^3.24.1"

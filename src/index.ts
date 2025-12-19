@@ -107,14 +107,15 @@ server.tool(
     {
         title: z.string().describe("Title of the note"),
         content: z.string().optional().describe("Content/body of the note (for text notes)"),
-        type: z.enum(["text", "list"]).optional().default("text").describe("Type of note"),
+        type: z.enum(["text", "list"]).optional().default("text").describe("Type of note: 'text' for regular notes, 'list' for checklists"),
         checklist: z.array(z.object({
             text: z.string(),
             checked: z.boolean().optional().default(false)
-        })).optional().describe("Checklist items (for list notes)"),
-        color: z.enum(["white", "gray", "yellow", "orange", "teal", "blue", "purple", "pink"]).optional().default("white").describe("Note color"),
+        })).optional().describe("Checklist items (for list notes). Each item has 'text' and optional 'checked' boolean"),
+        color: z.enum(["white", "gray", "yellow", "orange", "teal", "blue", "purple", "pink"]).optional().default("white").describe("Note background color"),
+        imageUrl: z.string().url().optional().describe("URL of an image to attach to the note"),
     },
-    async ({ title, content, type, checklist, color }) => {
+    async ({ title, content, type, checklist, color, imageUrl }) => {
         try {
             const body: Record<string, any> = { title, type, color };
 
@@ -122,6 +123,10 @@ server.tool(
                 body.content = content || "";
             } else if (type === "list" && checklist) {
                 body.checklist = checklist;
+            }
+
+            if (imageUrl) {
+                body.imageUrl = imageUrl;
             }
 
             const data = await apiRequest("/api/notes", {
@@ -156,7 +161,8 @@ server.tool(
         content: z.string().optional().describe("New content"),
         isPinned: z.boolean().optional().describe("Pin/unpin the note"),
         isArchived: z.boolean().optional().describe("Archive/unarchive the note"),
-        color: z.enum(["white", "gray", "yellow", "orange", "teal", "blue", "purple", "pink"]).optional().describe("New color"),
+        color: z.enum(["white", "gray", "yellow", "orange", "teal", "blue", "purple", "pink"]).optional().describe("New background color"),
+        imageUrl: z.string().url().optional().describe("URL of an image to attach (or update existing)"),
     },
     async ({ id, ...updates }) => {
         try {
