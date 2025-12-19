@@ -1,6 +1,6 @@
 # NotesKeep MCP Server
 
-MCP (Model Context Protocol) server for [NotesKeep](https://noteskeep-lj80nefui-mario-moscas-projects.vercel.app) - interact with your notes via Claude.
+MCP (Model Context Protocol) server for [NotesKeep](https://noteskeep.vercel.app) - interact with your notes via Claude.
 
 ## Installation
 
@@ -17,7 +17,7 @@ npx noteskeep-mcp
 
 ### 1. Get your API Key
 
-1. Go to [NotesKeep](https://noteskeep-lj80nefui-mario-moscas-projects.vercel.app)
+1. Go to [NotesKeep](https://noteskeep.vercel.app)
 2. Register/Login
 3. Visit `/api/auth/api-key` while logged in to get your API key
 

@@ -5,7 +5,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 
 // Configuration from environment
-const API_BASE_URL = process.env.NOTESKEEP_API_URL || "https://noteskeep-lj80nefui-mario-moscas-projects.vercel.app";
+const API_BASE_URL = process.env.NOTESKEEP_API_URL || "https://noteskeep.vercel.app";
 const API_KEY = process.env.NOTESKEEP_API_KEY;
 
 if (!API_KEY) {
