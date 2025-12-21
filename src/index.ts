@@ -285,6 +285,217 @@ server.tool(
     }
 );
 
+// ============ LABEL TOOLS ============
+
+// Tool: List Labels
+server.tool(
+    "list_labels",
+    {},
+    async () => {
+        try {
+            const data = await apiRequest("/api/labels");
+
+            return {
+                content: [{
+                    type: "text",
+                    text: JSON.stringify(data.labels, null, 2)
+                }]
+            };
+        } catch (error) {
+            return {
+                content: [{
+                    type: "text",
+                    text: `Error listing labels: ${error}`
+                }],
+                isError: true
+            };
+        }
+    }
+);
+
+// Tool: Create Label
+server.tool(
+    "create_label",
+    {
+        name: z.string().describe("Name of the label"),
+        color: z.enum(["gray", "red", "orange", "yellow", "green", "blue", "purple", "pink"]).optional().default("gray").describe("Label color"),
+    },
+    async ({ name, color }) => {
+        try {
+            const data = await apiRequest("/api/labels", {
+                method: "POST",
+                body: JSON.stringify({ name, color }),
+            });
+
+            return {
+                content: [{
+                    type: "text",
+                    text: `Label created successfully!\nID: ${data.label.id}\nName: ${data.label.name}\nColor: ${data.label.color}`
+                }]
+            };
+        } catch (error) {
+            return {
+                content: [{
+                    type: "text",
+                    text: `Error creating label: ${error}`
+                }],
+                isError: true
+            };
+        }
+    }
+);
+
+// Tool: Delete Label
+server.tool(
+    "delete_label",
+    {
+        id: z.number().describe("ID of the label to delete"),
+    },
+    async ({ id }) => {
+        try {
+            await apiRequest(`/api/labels/${id}`, { method: "DELETE" });
+
+            return {
+                content: [{
+                    type: "text",
+                    text: `Label ${id} deleted successfully!`
+                }]
+            };
+        } catch (error) {
+            return {
+                content: [{
+                    type: "text",
+                    text: `Error deleting label: ${error}`
+                }],
+                isError: true
+            };
+        }
+    }
+);
+
+// Tool: Add Label to Note
+server.tool(
+    "add_label_to_note",
+    {
+        noteId: z.number().describe("ID of the note"),
+        labelId: z.number().describe("ID of the label to add"),
+    },
+    async ({ noteId, labelId }) => {
+        try {
+            await apiRequest(`/api/notes/${noteId}/labels`, {
+                method: "POST",
+                body: JSON.stringify({ labelId }),
+            });
+
+            return {
+                content: [{
+                    type: "text",
+                    text: `Label ${labelId} added to note ${noteId} successfully!`
+                }]
+            };
+        } catch (error) {
+            return {
+                content: [{
+                    type: "text",
+                    text: `Error adding label to note: ${error}`
+                }],
+                isError: true
+            };
+        }
+    }
+);
+
+// Tool: Remove Label from Note
+server.tool(
+    "remove_label_from_note",
+    {
+        noteId: z.number().describe("ID of the note"),
+        labelId: z.number().describe("ID of the label to remove"),
+    },
+    async ({ noteId, labelId }) => {
+        try {
+            await apiRequest(`/api/notes/${noteId}/labels?labelId=${labelId}`, {
+                method: "DELETE",
+            });
+
+            return {
+                content: [{
+                    type: "text",
+                    text: `Label ${labelId} removed from note ${noteId} successfully!`
+                }]
+            };
+        } catch (error) {
+            return {
+                content: [{
+                    type: "text",
+                    text: `Error removing label from note: ${error}`
+                }],
+                isError: true
+            };
+        }
+    }
+);
+
+// Tool: Set Note Labels (replace all)
+server.tool(
+    "set_note_labels",
+    {
+        noteId: z.number().describe("ID of the note"),
+        labelIds: z.array(z.number()).describe("Array of label IDs to set (replaces all existing labels)"),
+    },
+    async ({ noteId, labelIds }) => {
+        try {
+            await apiRequest(`/api/notes/${noteId}/labels`, {
+                method: "PUT",
+                body: JSON.stringify({ labelIds }),
+            });
+
+            return {
+                content: [{
+                    type: "text",
+                    text: `Labels for note ${noteId} updated successfully! Now has ${labelIds.length} label(s).`
+                }]
+            };
+        } catch (error) {
+            return {
+                content: [{
+                    type: "text",
+                    text: `Error setting note labels: ${error}`
+                }],
+                isError: true
+            };
+        }
+    }
+);
+
+// Tool: Get Note Labels
+server.tool(
+    "get_note_labels",
+    {
+        noteId: z.number().describe("ID of the note"),
+    },
+    async ({ noteId }) => {
+        try {
+            const data = await apiRequest(`/api/notes/${noteId}/labels`);
+
+            return {
+                content: [{
+                    type: "text",
+                    text: JSON.stringify(data.labels, null, 2)
+                }]
+            };
+        } catch (error) {
+            return {
+                content: [{
+                    type: "text",
+                    text: `Error getting note labels: ${error}`
+                }],
+                isError: true
+            };
+        }
+    }
+);
+
 // Start server
 async function main() {
     const transport = new StdioServerTransport();
